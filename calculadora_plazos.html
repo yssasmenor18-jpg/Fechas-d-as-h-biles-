@@ -3,342 +3,264 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Plazos - Provincia de Córdoba</title>
+    <title>Calculadora de Plazos Legales - Córdoba (Poder Ejecutivo)</title>
     <style>
-        :root {
-            --primary-color: #004d40;
-            --secondary-color: #00796b;
-            --bg-color: #f4f4f4;
-            --text-color: #333;
-            --error-color: #d32f2f;
-            --border-color: #ccc;
-        }
-
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
+            font-family: Arial, sans-serif;
+            margin: 20px;
             padding: 20px;
+            background-color: #f4f4f4;
         }
-
         .container {
-            background-color: white;
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
             padding: 30px;
             border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 600px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
         }
-
         h1 {
-            color: var(--primary-color);
+            color: #333;
             text-align: center;
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--secondary-color);
-            padding-bottom: 10px;
+            font-size: 1.5em;
         }
-
         .input-group {
             margin-bottom: 20px;
         }
-
         label {
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 5px;
             font-weight: bold;
         }
-
-        input[type="text"] {
+        input[type="date"] {
             width: 100%;
             padding: 10px;
-            font-size: 1rem;
-            border: 1px solid var(--border-color);
+            font-size: 16px;
+            border: 1px solid #ccc;
             border-radius: 4px;
             box-sizing: border-box;
         }
-
         button {
             width: 100%;
-            padding: 12px;
-            background-color: var(--primary-color);
+            padding: 15px;
+            background-color: #0056b3;
             color: white;
             border: none;
+            font-size: 16px;
+            font-weight: bold;
             border-radius: 4px;
-            font-size: 1.1rem;
             cursor: pointer;
-            transition: background-color 0.3s;
         }
-
         button:hover {
-            background-color: var(--secondary-color);
+            background-color: #004494;
         }
-
-        .results {
+        .result-section {
             margin-top: 30px;
-            display: none;
+            border-top: 2px solid #ccc;
+            padding-top: 20px;
         }
-
-        .section-header {
+        .section-title {
+            font-weight: bold;
+            text-transform: uppercase;
             background-color: #eee;
             padding: 10px;
-            font-weight: bold;
-            margin-top: 20px;
-            border-left: 5px solid var(--primary-color);
+            margin-bottom: 10px;
+            text-align: center;
         }
-
-        .skipped-list {
+        ul {
             list-style-type: none;
             padding: 0;
-            margin: 10px 0;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
         }
-
-        .skipped-list li {
-            padding: 8px 12px;
+        li {
+            padding: 5px 0;
             border-bottom: 1px solid #eee;
         }
-
-        .skipped-list li:last-child {
-            border-bottom: none;
-        }
-
-        .skipped-list li span.date {
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
         .final-date {
-            font-size: 2rem;
+            font-size: 1.2em;
             text-align: center;
-            color: var(--primary-color);
             font-weight: bold;
-            padding: 20px;
-            border: 2px solid var(--secondary-color);
-            border-radius: 8px;
-            margin-top: 10px;
+            color: #222;
         }
-
-        .error-message {
-            color: var(--error-color);
-            font-weight: bold;
-            margin-top: 10px;
+        .error {
+            color: red;
             text-align: center;
-        }
-
-        .disclaimer {
-            font-size: 0.8rem;
-            color: #666;
-            margin-top: 30px;
-            border-top: 1px solid #ddd;
-            padding-top: 10px;
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>Calculadora de Plazos Legales<br><small>(Poder Ejecutivo - Córdoba)</small></h1>
+    <h1>Calculadora de Plazos - 10 Días Hábiles<br><small>(Poder Ejecutivo - Córdoba)</small></h1>
 
     <div class="input-group">
-        <label for="startDate">Fecha de Inicio (DD/MM/YYYY):</label>
-        <input type="text" id="startDate" placeholder="Ej: 15/03/2024" maxlength="10">
-        <div id="error" class="error-message"></div>
+        <label for="startDate">Fecha de Inicio:</label>
+        <input type="date" id="startDate">
     </div>
 
-    <button onclick="calculateDeadline()">Calcular 10 Días Hábiles</button>
+    <button onclick="calcularPlazo()">CALCULAR FECHA FINAL</button>
 
-    <div id="results" class="results">
-        <div class="section-header">SECCIÓN 1: DÍAS NO HÁBILES ENCONTRADOS</div>
-        <div id="skippedContainer">
-            Días no hábiles encontrados entre la fecha de inicio y la fecha final, con su motivo:
-            <ul id="skippedList" class="skipped-list">
-                <!-- Items inserted via JS -->
-            </ul>
+    <div id="result" style="display:none;">
+        <div class="result-section">
+            <div class="section-title">SECCIÓN 1: DÍAS NO HÁBILES ENCONTRADOS</div>
+            <ul id="nonBusinessDaysList"></ul>
         </div>
 
-        <div class="section-header">SECCIÓN 2: FECHA FINAL</div>
-        <div class="final-date">
-            Fecha 10 días hábiles después: <span id="finalDateText"></span>
+        <div class="result-section">
+            <div class="section-title">SECCIÓN 2: FECHA FINAL</div>
+            <div class="final-date" id="finalDateDisplay"></div>
         </div>
-    </div>
-
-    <div class="disclaimer">
-        <strong>Nota:</strong> Cálculo basado en feriados nacionales y provinciales (Córdoba) para 2024 y 2025. Incluye feriados inamovibles, trasladables y con fines turísticos conocidos. Para años futuros o cambios de último momento, verificar el Boletín Oficial.
     </div>
 </div>
 
 <script>
-    // --- CONFIGURACIÓN DE FERIADOS ---
-    // Formato: 'YYYY-MM-DD': 'Motivo'
-    const holidays = {
-        // 2024
-        '2024-01-01': 'Año Nuevo (Feriado Nacional)',
-        '2024-02-12': 'Carnaval (Feriado Nacional)',
-        '2024-02-13': 'Carnaval (Feriado Nacional)',
-        '2024-03-24': 'Día Nacional de la Memoria (Feriado Nacional)',
-        '2024-03-28': 'Jueves Santo (Día No Laborable / Asueto Adm.)',
-        '2024-03-29': 'Viernes Santo (Feriado Nacional)',
-        '2024-04-01': 'Feriado con Fines Turísticos',
-        '2024-04-02': 'Día del Veterano y de los Caídos en la Guerra de Malvinas (Feriado Nacional)',
-        '2024-05-01': 'Día del Trabajador (Feriado Nacional)',
-        '2024-05-25': 'Día de la Revolución de Mayo (Feriado Nacional)',
-        '2024-06-17': 'Paso a la Inmortalidad del Gral. Güemes (Feriado Nacional)',
-        '2024-06-20': 'Paso a la Inmortalidad del Gral. Belgrano (Feriado Nacional)',
-        '2024-06-21': 'Feriado con Fines Turísticos',
-        '2024-07-09': 'Día de la Independencia (Feriado Nacional)',
-        '2024-08-17': 'Paso a la Inmortalidad del Gral. San Martín (Feriado Nacional)',
-        '2024-09-30': 'San Jerónimo (Feriado Provincial / Asueto Administrativo Córdoba)',
-        '2024-10-11': 'Feriado con Fines Turísticos',
-        '2024-10-12': 'Día del Respeto a la Diversidad Cultural (Feriado Nacional)',
-        '2024-11-18': 'Día de la Soberanía Nacional (Trasladado del 20/11)',
-        '2024-12-08': 'Inmaculada Concepción de María (Feriado Nacional)',
-        '2024-12-25': 'Navidad (Feriado Nacional)',
+    // Listado de Feriados Nacionales y Provinciales (Córdoba)
+    // Formato: "D/M/YYYY": "Motivo"
+    // Incluye feriados inamovibles, trasladables y puentes turísticos conocidos para 2024 y estimados/fijos para 2025.
 
-        // 2025 (Proyección basada en legislación vigente)
-        '2025-01-01': 'Año Nuevo (Feriado Nacional)',
-        '2025-03-03': 'Carnaval (Feriado Nacional)',
-        '2025-03-04': 'Carnaval (Feriado Nacional)',
-        '2025-03-24': 'Día Nacional de la Memoria (Feriado Nacional)',
-        '2025-04-02': 'Día del Veterano y de los Caídos en la Guerra de Malvinas (Feriado Nacional)',
-        '2025-04-17': 'Jueves Santo (Día No Laborable / Asueto Adm.)',
-        '2025-04-18': 'Viernes Santo (Feriado Nacional)',
-        '2025-05-01': 'Día del Trabajador (Feriado Nacional)',
-        '2025-05-02': 'Posible Feriado Turístico (A confirmar)',
-        '2025-05-25': 'Día de la Revolución de Mayo (Feriado Nacional)',
-        '2025-06-16': 'Paso a la Inmortalidad del Gral. Güemes (Trasladado del 17/06)',
-        '2025-06-20': 'Paso a la Inmortalidad del Gral. Belgrano (Feriado Nacional)',
-        '2025-07-09': 'Día de la Independencia (Feriado Nacional)',
-        '2025-08-17': 'Paso a la Inmortalidad del Gral. San Martín (Feriado Nacional)',
-        '2025-09-30': 'San Jerónimo (Feriado Provincial / Asueto Administrativo Córdoba)',
-        '2025-10-12': 'Día del Respeto a la Diversidad Cultural (Feriado Nacional)',
-        '2025-11-24': 'Día de la Soberanía Nacional (Trasladado del 20/11)',
-        '2025-12-08': 'Inmaculada Concepción de María (Feriado Nacional)',
-        '2025-12-25': 'Navidad (Feriado Nacional)'
+    const feriados = {
+        // 2024
+        "1/1/2024": "Año Nuevo",
+        "12/2/2024": "Carnaval",
+        "13/2/2024": "Carnaval",
+        "24/3/2024": "Día Nacional de la Memoria por la Verdad y la Justicia",
+        "29/3/2024": "Viernes Santo",
+        "1/4/2024": "Feriado con fines turísticos",
+        "2/4/2024": "Día del Veterano y de los Caídos en la Guerra de Malvinas",
+        "1/5/2024": "Día del Trabajador",
+        "25/5/2024": "Día de la Revolución de Mayo",
+        "17/6/2024": "Paso a la Inmortalidad del Gral. Don Martín Miguel de Güemes",
+        "20/6/2024": "Paso a la Inmortalidad del Gral. Manuel Belgrano",
+        "21/6/2024": "Feriado con fines turísticos",
+        "9/7/2024": "Día de la Independencia",
+        "30/9/2024": "San Jerónimo (Patrono de Córdoba)",
+        "11/10/2024": "Feriado con fines turísticos",
+        "12/10/2024": "Día del Respeto a la Diversidad Cultural",
+        "18/11/2024": "Día de la Soberanía Nacional (Trasladado)",
+        "8/12/2024": "Inmaculada Concepción de María",
+        "25/12/2024": "Navidad",
+
+        // 2025 (Estimación basada en leyes vigentes y calendario estándar)
+        "1/1/2025": "Año Nuevo",
+        "3/3/2025": "Carnaval",
+        "4/3/2025": "Carnaval",
+        "24/3/2025": "Día Nacional de la Memoria por la Verdad y la Justicia",
+        "2/4/2025": "Día del Veterano y de los Caídos en la Guerra de Malvinas",
+        "18/4/2025": "Viernes Santo",
+        "1/5/2025": "Día del Trabajador",
+        "25/5/2025": "Día de la Revolución de Mayo",
+        "16/6/2025": "Paso a la Inmortalidad del Gral. Don Martín Miguel de Güemes (Trasladado)",
+        "20/6/2025": "Paso a la Inmortalidad del Gral. Manuel Belgrano",
+        "9/7/2025": "Día de la Independencia",
+        "17/8/2025": "Paso a la Inmortalidad del Gral. José de San Martín",
+        "30/9/2025": "San Jerónimo (Patrono de Córdoba)",
+        "12/10/2025": "Día del Respeto a la Diversidad Cultural",
+        "24/11/2025": "Día de la Soberanía Nacional (Trasladado)",
+        "8/12/2025": "Inmaculada Concepción de María",
+        "25/12/2025": "Navidad"
     };
 
-    function parseDate(input) {
-        // Expected format DD/MM/YYYY
-        const parts = input.split('/');
-        if (parts.length !== 3) return null;
-
-        const day = parseInt(parts[0], 10);
-        const month = parseInt(parts[1], 10) - 1; // JS months are 0-11
-        const year = parseInt(parts[2], 10);
-
-        if (isNaN(day) || isNaN(month) || isNaN(year)) return null;
-
-        const date = new Date(year, month, day);
-        // Validate that the date object matches the input (handles 31/02 invalid dates)
-        if (date.getDate() !== day || date.getMonth() !== month || date.getFullYear() !== year) {
-            return null;
-        }
-        return date;
+    function formatDate(date) {
+        const d = date.getDate();
+        const m = date.getMonth() + 1;
+        const y = date.getFullYear();
+        return `${d < 10 ? '0'+d : d}/${m < 10 ? '0'+m : m}/${y}`;
     }
 
-    function formatDate(date) {
-        const d = date.getDate().toString().padStart(2, '0');
-        const m = (date.getMonth() + 1).toString().padStart(2, '0');
+    function getKey(date) {
+        // Returns date key strictly as d/m/yyyy (no leading zeros for simple dict lookup if consistent,
+        // but let's stick to d/m/yyyy as keys in object above are d/m/yyyy)
+        // Wait, the keys I wrote above are 1/1/2024 (no leading zero).
+        const d = date.getDate();
+        const m = date.getMonth() + 1;
         const y = date.getFullYear();
         return `${d}/${m}/${y}`;
     }
 
-    function getISODate(date) {
-        // Returns YYYY-MM-DD
-        const d = date.getDate().toString().padStart(2, '0');
-        const m = (date.getMonth() + 1).toString().padStart(2, '0');
-        const y = date.getFullYear();
-        return `${y}-${m}-${d}`;
-    }
-
-    function calculateDeadline() {
-        const inputStr = document.getElementById('startDate').value.trim();
-        const errorDiv = document.getElementById('error');
-        const resultsDiv = document.getElementById('results');
-        const skippedList = document.getElementById('skippedList');
-        const finalDateText = document.getElementById('finalDateText');
-
-        // Reset
-        errorDiv.textContent = '';
-        resultsDiv.style.display = 'none';
-        skippedList.innerHTML = '';
-        finalDateText.textContent = '';
-
-        // Validation
-        const startDate = parseDate(inputStr);
-        if (!startDate) {
-            errorDiv.textContent = 'Por favor, ingrese una fecha válida en formato DD/MM/YYYY.';
+    function calcularPlazo() {
+        const startDateInput = document.getElementById('startDate').value;
+        if (!startDateInput) {
+            alert("Por favor, seleccione una fecha de inicio.");
             return;
         }
 
-        const TARGET_BUSINESS_DAYS = 10;
-        let businessDaysCount = 0;
-        let currentDate = new Date(startDate);
+        // Parse start date as local date (avoid timezone issues)
+        const [year, month, day] = startDateInput.split('-').map(Number);
+        const currentDate = new Date(year, month - 1, day);
 
-        // Protocol: "Start counting the day FOLLOWING the start date"
+        // Start counting from the next day
         currentDate.setDate(currentDate.getDate() + 1);
 
-        const skippedDays = [];
+        let businessDaysCount = 0;
+        const targetBusinessDays = 10;
+        const nonBusinessDays = [];
 
-        while (businessDaysCount < TARGET_BUSINESS_DAYS) {
-            const isoDate = getISODate(currentDate);
+        // Loop until we find 10 business days
+        while (businessDaysCount < targetBusinessDays) {
             const dayOfWeek = currentDate.getDay(); // 0 = Sunday, 6 = Saturday
-            let isBusinessDay = true;
-            let reason = '';
+            const dateKey = getKey(currentDate);
+            const feriadoName = feriados[dateKey];
 
-            // Check Weekend
+            let isBusinessDay = true;
+            let reason = "";
+
             if (dayOfWeek === 0) {
                 isBusinessDay = false;
-                reason = 'Domingo';
+                reason = "Domingo";
             } else if (dayOfWeek === 6) {
                 isBusinessDay = false;
-                reason = 'Sábado';
+                reason = "Sábado";
             }
 
-            // Check Holiday (overrides weekend reason if it's a holiday on a weekend,
-            // though usually we just care that it's skipped. Let's prioritize Holiday description if applicable,
-            // or just list the weekend reason if not a holiday.
-            // Actually, if a holiday falls on a Sunday, it's still skipped.
-            // Let's check holidays first for more descriptive output, or combine?)
+            // Priority: Holiday overrides weekend description if user prefers, or we list both?
+            // User asked to omit national/provincial holidays.
+            // If it is Saturday AND Holiday, it's non-business. Reason could be "Sábado / Feriado..."
 
-            // Standard approach: Check holiday. If holiday, that's the reason. If not, check weekend.
-            if (holidays[isoDate]) {
+            if (feriadoName) {
                 isBusinessDay = false;
-                // If it was already marked as weekend, we can append or just use the holiday name.
-                // Usually "Feriado" is a stronger reason than "Weekend".
-                reason = holidays[isoDate];
+                if (reason) {
+                    reason += " y " + feriadoName;
+                } else {
+                    reason = feriadoName;
+                }
             }
 
-            if (!isBusinessDay) {
-                skippedDays.push({
+            if (isBusinessDay) {
+                businessDaysCount++;
+            } else {
+                nonBusinessDays.push({
                     date: formatDate(currentDate),
                     reason: reason
                 });
-            } else {
-                businessDaysCount++;
             }
 
-            // Only advance if we haven't reached the target yet
-            if (businessDaysCount < TARGET_BUSINESS_DAYS) {
+            // Move to next day if we haven't reached count (or even if we did, the loop checks at start)
+            // Wait, we need to find exactly the 10th business day.
+            // If today is the 10th business day, we stop AFTER this day?
+            // The prompt says "Calcular cuál será la fecha exactamente 10 (diez) días hábiles después."
+            // If I start on Day 0.
+            // Day 1 (Biz) -> count=1.
+            // ...
+            // Day 10 (Biz) -> count=10.
+            // The date IS Day 10.
+
+            if (businessDaysCount < targetBusinessDays) {
                 currentDate.setDate(currentDate.getDate() + 1);
             }
         }
 
-        // Render Results
-        skippedDays.forEach(item => {
+        // Render results
+        const listContainer = document.getElementById('nonBusinessDaysList');
+        listContainer.innerHTML = "";
+
+        nonBusinessDays.forEach(item => {
             const li = document.createElement('li');
-            li.innerHTML = `<span class="date">${item.date}</span> - ${item.reason}`;
-            skippedList.appendChild(li);
+            li.textContent = `${item.date} - ${item.reason}`;
+            listContainer.appendChild(li);
         });
 
-        finalDateText.textContent = formatDate(currentDate);
-        resultsDiv.style.display = 'block';
+        document.getElementById('finalDateDisplay').textContent = `Fecha 10 días hábiles después: ${formatDate(currentDate)}`;
+        document.getElementById('result').style.display = 'block';
     }
 </script>
 
